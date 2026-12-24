@@ -1,0 +1,13 @@
+{
+  "name": "naijavolt-solar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NaijaVolt: solar, inverter and small solar generator website for the Nigerian market.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check assets/js/config.js && node --check assets/js/main.js",
+    "lint": "node --check assets/js/config.js && node --check assets/js/main.js"
+  }
+}
