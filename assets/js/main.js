@@ -13,7 +13,6 @@
   const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
 
   const formatNaira = (amount) => '\u20A6' + Math.round(amount).toLocaleString('en-NG');
-  const formatMillions = (amount) => '\u20A6' + (amount / 1000000).toFixed(1) + 'm';
   const formatK = (amount) => '\u20A6' + Math.round(amount / 1000) + 'k';
   const waLink = (text) => {
     if (!phoneIntl) return '#';
@@ -75,52 +74,190 @@
   }
 
   /* ======================================================================
-     PLANNER
+     PRODUCT CATALOG (shared by Planner matcher & Shop basket)
      ====================================================================== */
 
-  const applianceButtons = $$('.appliance');
-  const appliances = applianceButtons.map((el) => ({
+  const PRODUCTS = {
+    river2: {
+      id: 'river2',
+      name: 'EcoFlow RIVER 2',
+      meta: '300W \u00B7 256Wh LiFePO4',
+      output: '300W',
+      capacity: '256Wh',
+      maxWatts: 300,
+      maxDailyKwh: 1.0,
+      weight: '3.5 kg',
+      price: 320000,
+      deal: 'X-Stream 1-hr charge \u00B7 5-yr brand cover',
+      image: 'src/assets/images/gen_ecoflow_river2_1798079537823.jpg',
+      summary: 'Featherweight LiFePO4 station for laptops, Starlink, Wi-Fi and a fan.'
+    },
+    itel1000: {
+      id: 'itel1000',
+      name: 'itel Power Tank 1000',
+      meta: '500W \u00B7 1000Wh LiFePO4',
+      output: '500W',
+      capacity: '1000Wh',
+      maxWatts: 500,
+      maxDailyKwh: 3.2,
+      weight: '11.5 kg',
+      price: 335000,
+      deal: 'Free 12V LED bulb kit \u00B7 12-mo warranty',
+      image: 'src/assets/images/gen_itel_powertank_1798079536512.jpg',
+      summary: 'Value 1kWh LiFePO4 tank for standing fans, TV, lights, Wi-Fi and laptops all night.'
+    },
+    eb3a: {
+      id: 'eb3a',
+      name: 'BLUETTI EB3A',
+      meta: '600W \u00B7 268Wh LiFePO4',
+      output: '600W',
+      capacity: '268Wh',
+      maxWatts: 600,
+      maxDailyKwh: 1.5,
+      weight: '4.6 kg',
+      price: 385000,
+      deal: 'Save \u20A645k with 100W foldable panel',
+      image: 'src/assets/images/gen_bluetti_eb3a_1798079537824.jpg',
+      summary: 'Rugged 600W pure sine wave backup with wireless pad and UPS switchover.'
+    },
+    powerbox600: {
+      id: 'powerbox600',
+      name: 'oraimo PowerBox 600',
+      meta: '600W \u00B7 599Wh LiFePO4',
+      output: '600W',
+      capacity: '599Wh',
+      maxWatts: 600,
+      maxDailyKwh: 2.5,
+      weight: '7.2 kg',
+      price: 495000,
+      deal: 'Free solar cable \u00B7 18-mo Carlcare cover',
+      image: 'src/assets/images/gen_oraimo_powerbox_1798079540784.jpg',
+      summary: 'Built for Nigerian evenings: fans, Smart TV, laptops, routers and studio lights.'
+    },
+    delta2: {
+      id: 'delta2',
+      name: 'EcoFlow DELTA 2',
+      meta: '1800W \u00B7 1024Wh LiFePO4',
+      output: '1800W',
+      capacity: '1024Wh',
+      maxWatts: 1800,
+      maxDailyKwh: 5.0,
+      weight: '12 kg',
+      price: 980000,
+      deal: 'Save \u20A690k on 220W solar panel bundle',
+      image: 'src/assets/images/gen_ecoflow_delta2_1798079539762.jpg',
+      summary: 'Powers a family fridge, fans, Smart TV, Wi-Fi and blender with 50-min fast charge.'
+    },
+    ac180: {
+      id: 'ac180',
+      name: 'BLUETTI AC180',
+      meta: '1800W \u00B7 1152Wh LiFePO4',
+      output: '1800W',
+      capacity: '1152Wh',
+      maxWatts: 1800,
+      maxDailyKwh: 6.2,
+      weight: '16 kg',
+      price: 1120000,
+      deal: 'Free Lagos & Abuja delivery \u00B7 5-yr cover',
+      image: 'src/assets/images/gen_bluetti_ac180_1798079547962.jpg',
+      summary: 'Heavy-duty LiFePO4 backup for chest freezers, POS, blenders and home offices.'
+    }
+  };
+
+  /* ======================================================================
+     PLANNER & PACKAGE MATCHER
+     ====================================================================== */
+
+  const applianceCards = $$('.appliance');
+  const appliances = applianceCards.map((el) => ({
     id: el.dataset.appliance,
     name: el.dataset.name,
-    kwh: parseFloat(el.dataset.kwh),
-    el: el
+    kwh: parseFloat(el.dataset.kwh) || 0,
+    watts: parseInt(el.dataset.watts, 10) || 0,
+    heavy: el.dataset.heavy || '',
+    defaultQty: parseInt(el.dataset.defaultQty, 10) || 0,
+    el: el,
+    toggleBtn: $('.appliance__toggle', el),
+    qtyWrap: $('.appliance__qty', el),
+    qtyValue: $('[data-qty-value]', el)
   }));
 
-  /* Daily kWh figures are typical-use estimates for one household item.
-     Each tier's price range is an indicative installed range in Naira. */
-  const TIERS = [
-    { max: 1.5, name: 'Lite', desc: 'For lights, phones, Wi-Fi and a fan.', inverter: '1.5', battery: 2, low: 1600000, high: 2100000 },
-    { max: 5, name: 'Home Essential', desc: 'For the everyday essentials: lights, fans, TV and fridge.', inverter: '3.5', battery: 5, low: 3000000, high: 3900000 },
-    { max: 9, name: 'Family Plus', desc: 'For a busy family home with a freezer and a few AC hours.', inverter: '5', battery: 10, low: 5400000, high: 7000000 },
-    { max: 15.5, name: 'Whole Home', desc: 'For larger homes running multiple ACs and a pump.', inverter: '8', battery: 15, low: 8800000, high: 11400000 },
-    { max: 23, name: 'Big Loads', desc: 'For big homes, shops and small offices with heavy loads.', inverter: '10', battery: 20, low: 12000000, high: 15500000 },
-    { max: Infinity, name: 'Custom design', desc: 'For multi-AC homes, shops and offices. We design this one by hand.', inverter: '15+', low: 16000000, high: 20500000 }
+  const BACKUP_MODES = {
+    6: { label: 'Evening \u00B7 6 hrs', short: 'Evening (6 hrs)', factor: 0.72 },
+    10: { label: 'Overnight \u00B7 10 hrs', short: 'Overnight (10 hrs)', factor: 1.0 },
+    16: { label: 'Full day \u00B7 16 hrs', short: 'Full day (16 hrs)', factor: 1.38 }
+  };
+
+  const INVERTER_TIERS = [
+    { kva: 1.5, label: '1.5', name: 'Lite', desc: 'Clean everyday backup for lights, phones, Wi-Fi and fans.', invCost: 420000, minBatt: 2.5 },
+    { kva: 3.5, label: '3.5', name: 'Home Essential', desc: 'Built for everyday essentials: lights, fans, TV, office and fridge.', invCost: 720000, minBatt: 5 },
+    { kva: 5, label: '5', name: 'Family Plus', desc: 'Balanced family hybrid with room for freezers, pump or an AC.', invCost: 1150000, minBatt: 5 },
+    { kva: 8, label: '8', name: 'Whole Home', desc: 'High-capacity hybrid for multi-AC homes, borehole pump and appliances.', invCost: 1950000, minBatt: 10 },
+    { kva: 10, label: '10', name: 'Big Loads', desc: 'Heavy-duty solar built for large homes, shops and busy offices.', invCost: 2550000, minBatt: 15 },
+    { kva: 15, label: '15+', name: 'Custom Design', desc: 'Engineered to order for multi-AC compounds, clinics and commercial loads.', invCost: 3600000, minBatt: 20 }
   ];
 
   const FUEL_RATE_PER_HOUR = 1.1 * 950; // litres/hour × Naira/litre
+  const MAX_QTY = 6;
+
   const planner = {
-    selected: new Set(appliances.filter((a) => a.el.getAttribute('aria-pressed') === 'true').map((a) => a.id)),
-    hours: 8
+    quantities: new Map(appliances.map((a) => [a.id, a.defaultQty])),
+    backupHours: 10,
+    hours: 8,
+    packagesOpen: false,
+    packageFilter: 'all'
   };
 
-  const activeHours = $('.segmented button.is-active');
-  if (activeHours) planner.hours = Number(activeHours.dataset.hours) || 8;
+  const activeHoursBtn = $('[data-hours].is-active');
+  if (activeHoursBtn) planner.hours = Number(activeHoursBtn.dataset.hours) || 8;
+  const activeBackupBtn = $('[data-backup].is-active');
+  if (activeBackupBtn) planner.backupHours = Number(activeBackupBtn.dataset.backup) || 10;
 
   const resultBody = $('#resultBody');
   const resultEmpty = $('#resultEmpty');
   const planStatus = $('#planStatus');
+  const breakdownToggle = $('#breakdownToggle');
+  const costBreakdown = $('#costBreakdown');
+  const viewPackagesBtn = $('#viewPackagesBtn');
+  const viewPackagesLabel = $('#viewPackagesLabel');
+  const matchedPackagesEl = $('#matchedPackages');
+  const matchedPackagesGrid = $('#matchedPackagesGrid');
+  const matchedPackagesMeta = $('#matchedPackagesMeta');
+  const matchedPackagesNote = $('#matchedPackagesNote');
+  const closePackagesBtn = $('#closePackagesBtn');
+  const pkgFilterButtons = $$('[data-pkg-filter]');
+
+  let currentMatchedPackages = [];
 
   const setText = (selector, value) => {
     const el = $(selector);
     if (el) el.textContent = value;
   };
 
-  function roundTo100k(value) {
-    return Math.round(value / 100000) * 100000;
+  function roundTo50k(value) {
+    return Math.round(value / 50000) * 50000;
   }
 
-  function priceText(plan) {
-    return formatMillions(plan.low) + ' \u2013 ' + formatMillions(plan.high);
+  function formatCompactNaira(amount) {
+    if (amount >= 1000000) {
+      const m = amount / 1000000;
+      const fixed = m >= 10 ? m.toFixed(1) : (Math.round(m * 20) / 20).toFixed(2).replace(/0$/, '');
+      return '\u20A6' + fixed + 'm';
+    }
+    return '\u20A6' + Math.round(amount / 1000) + 'k';
+  }
+
+  function priceText(low, high) {
+    return formatCompactNaira(low) + ' \u2013 ' + formatCompactNaira(high);
+  }
+
+  function formatWatts(w) {
+    if (w >= 1000) return (w / 1000).toFixed(1).replace(/\.0$/, '') + ' kW';
+    return Math.round(w) + 'W';
+  }
+
+  function formatBattery(kwh) {
+    return Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
   }
 
   function paybackText(months) {
@@ -128,64 +265,351 @@
     return '~' + (months / 12).toFixed(1) + ' yrs';
   }
 
-  function getPlan() {
-    const items = appliances.filter((a) => planner.selected.has(a.id));
-    const energy = items.reduce((sum, a) => sum + a.kwh, 0);
-    if (!items.length) return { empty: true };
+  function formatItemList(items) {
+    return items.map((item) => (item.qty > 1 ? item.qty + '\u00D7 ' + item.name : item.name)).join(', ');
+  }
 
-    const tier = TIERS.find((t) => energy <= t.max + 0.0001);
-    const isCustom = tier.name === 'Custom design';
-    const panels = Math.max(0.6, Math.ceil((energy / 3.6) * 10) / 10);
-    const battery = isCustom ? Math.max(25, Math.ceil((energy * 1.1) / 5) * 5) : tier.battery;
-    const low = roundTo100k(isCustom ? 16000000 + Math.max(0, energy - 23) * 900000 : tier.low);
-    const high = roundTo100k(isCustom ? 20500000 + Math.max(0, energy - 23) * 1100000 : tier.high);
-    const fuel = planner.hours * FUEL_RATE_PER_HOUR * 30;
-    const fuelRounded = Math.round(fuel / 1000) * 1000;
-    const months = ((low + high) / 2) / fuel;
+  function snapBattery(targetKwh, minBatt) {
+    const raw = Math.max(minBatt, targetKwh);
+    if (raw <= 15) return Math.ceil(raw / 2.5) * 2.5;
+    return Math.ceil(raw / 5) * 5;
+  }
 
+  function calcSystemPricing(tier, batteryKwh, panelCount) {
+    const panelCost = panelCount * 165000;
+    const hardwareCost = tier.invCost + panelCost;
+    const batteryCost = Math.round(batteryKwh * 265000);
+    const installCost = roundTo50k(220000 + panelCount * 38000 + batteryKwh * 14000);
+    const mid = hardwareCost + batteryCost + installCost;
+    const low = roundTo50k(mid * 0.9);
+    const high = roundTo50k(mid * 1.12);
+    const stagedLow = roundTo50k((tier.invCost + batteryCost + Math.round(installCost * 0.62)) * 0.92);
+    const stagedHigh = roundTo50k((tier.invCost + batteryCost + Math.round(installCost * 0.68)) * 1.1);
     return {
-      empty: false,
-      tier: tier.name,
-      name: tier.name,
-      desc: tier.desc,
-      inverter: tier.inverter,
-      battery: battery,
-      panels: panels,
-      energy: energy,
-      items: items,
+      hardwareCost: roundTo50k(hardwareCost),
+      batteryCost: roundTo50k(batteryCost),
+      installCost: installCost,
       low: low,
       high: high,
-      fuel: fuel,
-      fuelRounded: fuelRounded,
-      months: months,
-      hours: planner.hours
+      stagedLow: stagedLow,
+      stagedHigh: stagedHigh
     };
   }
 
-  function planSummaryText(plan) {
-    if (!plan || plan.empty) return '';
-    return [
-      'Hello NaijaVolt, I would like a quote for this solar plan from your website.',
-      '',
-      'Plan: ' + plan.name,
-      'What must stay on: ' + plan.items.map((item) => item.name).join(', '),
-      'Daily load: ' + plan.energy.toFixed(1) + ' kWh',
-      'Recommended system: ' + plan.inverter + ' kVA inverter \u00B7 ' + plan.battery + ' kWh battery \u00B7 ' + plan.panels.toFixed(1) + ' kWp solar',
-      'Website estimate: ' + priceText(plan) + ' installed',
-      'Generator hours assumed: ' + plan.hours + ' hrs/day (about ' + formatK(plan.fuelRounded) + ' per month in fuel avoided)'
-    ].join('\n');
+  function getPlan() {
+    const items = appliances
+      .map((a) => ({ ...a, qty: planner.quantities.get(a.id) || 0 }))
+      .filter((a) => a.qty > 0);
+
+    if (!items.length) return { empty: true };
+
+    const backup = BACKUP_MODES[planner.backupHours] || BACKUP_MODES[10];
+    const baseEnergy = items.reduce((sum, a) => sum + a.kwh * a.qty, 0);
+    const energy = Math.max(0.4, baseEnergy * backup.factor);
+
+    const totalUnits = items.reduce((sum, a) => sum + a.qty, 0);
+    const rawWatts = items.reduce((sum, a) => sum + a.watts * a.qty, 0);
+    const largestSingle = items.reduce((max, a) => Math.max(max, a.watts), 0);
+    const peakWatts = Math.max(largestSingle, Math.round(rawWatts * (totalUnits > 2 ? 0.85 : 1)));
+
+    const ac1Qty = planner.quantities.get('ac1') || 0;
+    const ac15Qty = planner.quantities.get('ac15') || 0;
+    const pumpQty = planner.quantities.get('pump') || 0;
+    const totalAc = ac1Qty + ac15Qty;
+    const hasHeavy = totalAc > 0 || pumpQty > 0;
+
+    let minKva = (peakWatts * 1.32) / 800;
+    if (pumpQty > 0 || ac1Qty === 1) minKva = Math.max(minKva, 3.5);
+    if (ac15Qty >= 1 || totalAc >= 2) minKva = Math.max(minKva, 5);
+    if (totalAc >= 3 || (ac15Qty >= 2)) minKva = Math.max(minKva, 8);
+    if (energy > 14) minKva = Math.max(minKva, 8);
+    if (energy > 21) minKva = Math.max(minKva, 10);
+    if (energy > 30) minKva = Math.max(minKva, 15);
+
+    let tierIndex = INVERTER_TIERS.findIndex((t) => t.kva >= minKva - 0.001);
+    if (tierIndex === -1) tierIndex = INVERTER_TIERS.length - 1;
+    const tier = INVERTER_TIERS[tierIndex];
+
+    const battery = snapBattery(energy / 0.82, tier.minBatt);
+    const rawPanels = Math.max(2, Math.ceil(Math.max(1.1, energy / 3.6) / 0.55));
+    const panelCount = rawPanels >= 4 && rawPanels % 2 === 1 ? rawPanels + 1 : rawPanels;
+    const panelsKwp = Number((panelCount * 0.55).toFixed(1));
+
+    const pricing = calcSystemPricing(tier, battery, panelCount);
+    const fuel = planner.hours * FUEL_RATE_PER_HOUR * 30;
+    const fuelRounded = Math.round(fuel / 1000) * 1000;
+    const months = ((pricing.low + pricing.high) / 2) / fuel;
+
+    const portableMatches = hasHeavy
+      ? []
+      : Object.values(PRODUCTS)
+          .filter((p) => p.maxWatts >= peakWatts && p.maxDailyKwh >= energy * 0.82)
+          .sort((a, b) => a.price - b.price);
+
+    return {
+      empty: false,
+      tierIndex: tierIndex,
+      tier: tier,
+      name: tier.name,
+      desc: tier.desc,
+      inverter: tier.label,
+      battery: battery,
+      panelCount: panelCount,
+      panels: panelsKwp,
+      energy: energy,
+      peakWatts: peakWatts,
+      hasHeavy: hasHeavy,
+      backup: backup,
+      backupHours: planner.backupHours,
+      items: items,
+      low: pricing.low,
+      high: pricing.high,
+      pricing: pricing,
+      fuel: fuel,
+      fuelRounded: fuelRounded,
+      months: months,
+      hours: planner.hours,
+      portableMatches: portableMatches
+    };
+  }
+
+  function buildMatchedPackages(plan) {
+    if (!plan || plan.empty) return [];
+    const packages = [];
+
+    // 1. Recommended full installed solar system
+    packages.push({
+      id: 'sys-recommended',
+      type: 'system',
+      best: true,
+      kicker: 'Best match \u00B7 Installed solar',
+      name: plan.name + ' ' + plan.inverter + ' kVA Solar',
+      fit: 'Full solar + LiFePO4 build sized for your ' + plan.energy.toFixed(1) + ' kWh/day (' + plan.backup.short.toLowerCase() + ') load.',
+      specs: [
+        { label: 'Inverter', value: plan.inverter + ' kVA' },
+        { label: 'Battery', value: formatBattery(plan.battery) + ' kWh' },
+        { label: 'Solar', value: plan.panelCount + '\u00D7550W' }
+      ],
+      priceMain: priceText(plan.low, plan.high),
+      priceNote: 'Installed \u00B7 panels, surge board & 12-mo cover',
+      quoteData: {
+        label: 'Matched solar package',
+        title: plan.name + ' ' + plan.inverter + ' kVA Solar (Recommended)',
+        specsLine: plan.inverter + ' kVA inverter \u00B7 ' + formatBattery(plan.battery) + ' kWh LiFePO4 \u00B7 ' + plan.panels.toFixed(1) + ' kWp (' + plan.panelCount + ' \u00D7 550W panels)',
+        priceLine: priceText(plan.low, plan.high) + ' installed'
+      }
+    });
+
+    // 2. Compatible portable solar generators (when load allows)
+    plan.portableMatches.forEach((product, idx) => {
+      const isClosestPortable = idx === 0;
+      packages.push({
+        id: 'port-' + product.id,
+        productId: product.id,
+        type: 'portable',
+        best: false,
+        kicker: (isClosestPortable ? 'Plug & play match' : 'Extra portable runtime') + ' \u00B7 Solar generator',
+        name: product.name,
+        image: product.image,
+        fit: product.summary + ' Handles your ' + formatWatts(plan.peakWatts) + ' peak load with no electrician needed.',
+        specs: [
+          { label: 'Output', value: product.output },
+          { label: 'Capacity', value: product.capacity },
+          { label: 'Weight', value: product.weight }
+        ],
+        priceMain: formatNaira(product.price),
+        priceNote: product.deal || 'Fixed unit price \u00B7 add folding panels anytime',
+        quoteData: {
+          label: 'Matched solar generator',
+          title: product.name,
+          specsLine: product.output + ' output \u00B7 ' + product.capacity + ' battery \u00B7 ' + product.weight + ' (plug & play)',
+          priceLine: formatNaira(product.price)
+        }
+      });
+    });
+
+    // 3. Staged Start (Inverter + LiFePO4 Battery first, add panels later)
+    packages.push({
+      id: 'sys-staged',
+      type: 'system',
+      best: false,
+      kicker: 'Flexible budget \u00B7 Staged start',
+      name: plan.name + ' ' + plan.inverter + ' kVA (Inverter + Battery)',
+      fit: 'Start silent power now via NEPA/grid charging, pre-wired so you can mount roof solar panels whenever you are ready.',
+      specs: [
+        { label: 'Inverter', value: plan.inverter + ' kVA' },
+        { label: 'Battery', value: formatBattery(plan.battery) + ' kWh' },
+        { label: 'Panels', value: 'Add later' }
+      ],
+      priceMain: priceText(plan.pricing.stagedLow, plan.pricing.stagedHigh),
+      priceNote: 'Solar-ready install \u00B7 zero hardware wasted later',
+      quoteData: {
+        label: 'Staged solar-ready package',
+        title: plan.name + ' ' + plan.inverter + ' kVA (Inverter + Battery First)',
+        specsLine: plan.inverter + ' kVA hybrid inverter \u00B7 ' + formatBattery(plan.battery) + ' kWh LiFePO4 \u00B7 Solar-ready wiring (panels later)',
+        priceLine: priceText(plan.pricing.stagedLow, plan.pricing.stagedHigh) + ' installed'
+      }
+    });
+
+    // 4. Next-step headroom upgrade (when not already at max tier)
+    if (plan.tierIndex < INVERTER_TIERS.length - 1) {
+      const nextTier = INVERTER_TIERS[plan.tierIndex + 1];
+      const nextBattery = snapBattery(Math.max(plan.battery + 5, plan.energy * 1.45), nextTier.minBatt);
+      const nextPanels = Math.max(plan.panelCount + 2, Math.ceil((nextBattery * 0.35) / 0.55));
+      const nextPanelsEven = nextPanels >= 4 && nextPanels % 2 === 1 ? nextPanels + 1 : nextPanels;
+      const nextKwp = Number((nextPanelsEven * 0.55).toFixed(1));
+      const nextPricing = calcSystemPricing(nextTier, nextBattery, nextPanelsEven);
+
+      packages.push({
+        id: 'sys-upgrade',
+        type: 'system',
+        best: false,
+        kicker: 'Room to grow \u00B7 Installed solar',
+        name: nextTier.name + ' ' + nextTier.label + ' kVA Solar',
+        fit: 'Extra battery autonomy and inverter headroom if you plan to add an AC, chest freezer or longer backup hours.',
+        specs: [
+          { label: 'Inverter', value: nextTier.label + ' kVA' },
+          { label: 'Battery', value: formatBattery(nextBattery) + ' kWh' },
+          { label: 'Solar', value: nextPanelsEven + '\u00D7550W' }
+        ],
+        priceMain: priceText(nextPricing.low, nextPricing.high),
+        priceNote: 'Installed \u00B7 ' + nextKwp.toFixed(1) + ' kWp array & surge board',
+        quoteData: {
+          label: 'Headroom upgrade package',
+          title: nextTier.name + ' ' + nextTier.label + ' kVA Solar',
+          specsLine: nextTier.label + ' kVA inverter \u00B7 ' + formatBattery(nextBattery) + ' kWh LiFePO4 \u00B7 ' + nextKwp.toFixed(1) + ' kWp (' + nextPanelsEven + ' \u00D7 550W panels)',
+          priceLine: priceText(nextPricing.low, nextPricing.high) + ' installed'
+        }
+      });
+    }
+
+    return packages;
+  }
+
+  function renderMatchedPackages(plan) {
+    if (!matchedPackagesGrid) return;
+    currentMatchedPackages = buildMatchedPackages(plan);
+
+    const systemCount = currentMatchedPackages.filter((p) => p.type === 'system').length;
+    const portableCount = currentMatchedPackages.filter((p) => p.type === 'portable').length;
+    const totalCount = currentMatchedPackages.length;
+
+    if (viewPackagesLabel) {
+      viewPackagesLabel.textContent = (planner.packagesOpen ? 'Hide matching packages' : 'View matching packages') + ' (' + totalCount + ')';
+    }
+    if (viewPackagesBtn) {
+      viewPackagesBtn.setAttribute('aria-expanded', String(planner.packagesOpen));
+    }
+
+    setText('[data-pkg-count="all"]', String(totalCount));
+    setText('[data-pkg-count="system"]', String(systemCount));
+    setText('[data-pkg-count="portable"]', String(portableCount));
+
+    if (matchedPackagesMeta && plan && !plan.empty) {
+      matchedPackagesMeta.textContent =
+        plan.energy.toFixed(1) + ' kWh/day \u00B7 ' +
+        formatWatts(plan.peakWatts) + ' peak \u00B7 ' +
+        plan.backup.short;
+    }
+
+    pkgFilterButtons.forEach((btn) => {
+      const on = btn.dataset.pkgFilter === planner.packageFilter;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+
+    const filtered = currentMatchedPackages.filter(
+      (p) => planner.packageFilter === 'all' || p.type === planner.packageFilter
+    );
+
+    if (matchedPackagesNote) {
+      if (planner.packageFilter === 'portable' && portableCount === 0) {
+        matchedPackagesNote.hidden = false;
+        matchedPackagesNote.innerHTML =
+          'Your current load includes ' +
+          (plan.hasHeavy ? 'an air conditioner or pumping machine' : 'more power than a carryable unit covers') +
+          ', which requires a wired solar-inverter system. Want a plug-and-play unit just for rooms, Wi-Fi and fans? <a href="#shop">Browse portable solar generators</a>.';
+      } else if (portableCount === 0 && plan.hasHeavy) {
+        matchedPackagesNote.hidden = false;
+        matchedPackagesNote.innerHTML =
+          'Note: Air conditioners and pumping machines need a fixed inverter system rather than a portable generator. Remove heavy loads above if you want to compare plug-and-play units.';
+      } else {
+        matchedPackagesNote.hidden = true;
+        matchedPackagesNote.textContent = '';
+      }
+    }
+
+    if (!filtered.length) {
+      matchedPackagesGrid.innerHTML = '';
+      return;
+    }
+
+    matchedPackagesGrid.innerHTML = filtered.map((pkg) => {
+      const thumbHtml = pkg.image
+        ? '<div class="pkg-card__thumb"><img src="' + pkg.image + '" width="60" height="60" alt="" loading="lazy"></div>'
+        : '';
+
+      const specsHtml = pkg.specs
+        .map((s) => '<div><dt>' + s.label + '</dt><dd>' + s.value + '</dd></div>')
+        .join('');
+
+      const actionsHtml = pkg.type === 'portable'
+        ? '<button class="btn btn--ink" type="button" data-pkg-add="' + pkg.productId + '"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add to basket</button>' +
+          '<button class="pkg-card__link" type="button" data-pkg-quote="' + pkg.id + '">Request quote</button>'
+        : '<button class="btn ' + (pkg.best ? 'btn--ink' : 'btn--sun') + ' btn--full" type="button" data-pkg-quote="' + pkg.id + '">Request this package <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>';
+
+      return (
+        '<article class="pkg-card' + (pkg.best ? ' pkg-card--best' : '') + '">' +
+          '<p class="pkg-card__kicker">' + pkg.kicker + '</p>' +
+          '<div class="pkg-card__top">' +
+            '<div>' +
+              '<h4 class="pkg-card__title">' + pkg.name + '</h4>' +
+              '<p class="pkg-card__fit">' + pkg.fit + '</p>' +
+            '</div>' +
+            thumbHtml +
+          '</div>' +
+          '<dl class="pkg-card__specs">' + specsHtml + '</dl>' +
+          '<div class="pkg-card__price">' +
+            '<strong>' + pkg.priceMain + '</strong>' +
+            '<span>' + pkg.priceNote + '</span>' +
+          '</div>' +
+          '<div class="pkg-card__actions">' + actionsHtml + '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function setPackagesOpen(open, shouldScroll) {
+    planner.packagesOpen = open;
+    if (matchedPackagesEl) matchedPackagesEl.hidden = !open;
+    const plan = getPlan();
+    if (!plan.empty) renderMatchedPackages(plan);
+    if (open && shouldScroll && matchedPackagesEl) {
+      matchedPackagesEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   function renderPlanner(announce) {
     const plan = getPlan();
 
-    applianceButtons.forEach((btn) => {
-      const on = planner.selected.has(btn.dataset.appliance);
-      btn.classList.toggle('is-selected', on);
-      btn.setAttribute('aria-pressed', String(on));
+    appliances.forEach((a) => {
+      const qty = planner.quantities.get(a.id) || 0;
+      const on = qty > 0;
+      a.el.classList.toggle('is-selected', on);
+      if (a.toggleBtn) a.toggleBtn.setAttribute('aria-pressed', String(on));
+      if (a.qtyWrap) a.qtyWrap.hidden = !on;
+      if (a.qtyValue) a.qtyValue.textContent = String(qty || 1);
     });
 
-    $$('.segmented button').forEach((btn) => {
+    const backupMode = BACKUP_MODES[planner.backupHours] || BACKUP_MODES[10];
+    $$('[data-backup]').forEach((btn) => {
+      const on = Number(btn.dataset.backup) === planner.backupHours;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    setText('#backupHint', backupMode.label);
+
+    $$('[data-hours]').forEach((btn) => {
       const on = Number(btn.dataset.hours) === planner.hours;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', String(on));
@@ -195,6 +619,8 @@
     if (plan.empty) {
       if (resultBody) resultBody.hidden = true;
       if (resultEmpty) resultEmpty.hidden = false;
+      if (matchedPackagesEl) matchedPackagesEl.hidden = true;
+      planner.packagesOpen = false;
       if (planStatus && announce !== false) {
         planStatus.textContent = 'No appliances selected. Pick at least one thing to power.';
       }
@@ -204,31 +630,78 @@
     if (resultBody) resultBody.hidden = false;
     if (resultEmpty) resultEmpty.hidden = true;
 
+    setText('#planMode', plan.portableMatches.length ? 'Installed or portable' : 'Installed solar');
     setText('#planName', plan.name);
     setText('#planDesc', plan.desc);
     setText('#planLoad', plan.energy.toFixed(1) + ' kWh');
+    setText('#planWatts', formatWatts(plan.peakWatts));
     setText('#specArray', plan.panels.toFixed(1));
-    setText('#specBattery', String(plan.battery));
+    setText('#specBattery', formatBattery(plan.battery));
     setText('#specInverter', plan.inverter);
-    setText('#planPrice', priceText(plan));
+    setText('#planPrice', priceText(plan.low, plan.high));
+
+    if (plan.portableMatches.length) {
+      const cheapestPortable = plan.portableMatches[0];
+      setText(
+        '#planAltHint',
+        'Plug-and-play solar generator also fits from ' + formatNaira(cheapestPortable.price) + ', or staged install from ' + formatCompactNaira(plan.pricing.stagedLow) + '.'
+      );
+    } else {
+      setText(
+        '#planAltHint',
+        'Or start staged from ' + formatCompactNaira(plan.pricing.stagedLow) + ' (inverter + battery) and add roof panels later.'
+      );
+    }
+
+    setText('#bdHardwareLabel', plan.inverter + ' kVA inverter & ' + plan.panelCount + ' \u00D7 550W panels');
+    setText('#bdHardware', formatCompactNaira(plan.pricing.hardwareCost));
+    setText('#bdBatteryLabel', formatBattery(plan.battery) + ' kWh LiFePO4 battery');
+    setText('#bdBattery', formatCompactNaira(plan.pricing.batteryCost));
+    setText('#bdInstall', formatCompactNaira(plan.pricing.installCost));
+    setText('#bdStaged', 'From ' + formatCompactNaira(plan.pricing.stagedLow));
+
     setText('#fuelMonthly', '\u2248 ' + formatK(plan.fuelRounded) + ' / month');
     setText('#fuelPayback', paybackText(plan.months));
 
+    renderMatchedPackages(plan);
+
     if (planStatus && announce !== false) {
-      planStatus.textContent = plan.name + ': ' + plan.inverter + ' kVA inverter, ' + plan.battery + ' kWh battery, ' + plan.panels.toFixed(1) + ' kWp solar. Estimated ' + priceText(plan) + ' installed. Payback ' + paybackText(plan.months) + '.';
+      planStatus.textContent =
+        plan.name + ': ' + plan.inverter + ' kVA inverter, ' + formatBattery(plan.battery) + ' kWh battery, ' +
+        plan.panels.toFixed(1) + ' kWp solar. Estimated ' + priceText(plan.low, plan.high) + ' installed. ' +
+        currentMatchedPackages.length + ' matching packages available.';
     }
   }
 
-  applianceButtons.forEach((btn) => {
+  appliances.forEach((a) => {
+    if (a.toggleBtn) {
+      a.toggleBtn.addEventListener('click', () => {
+        const current = planner.quantities.get(a.id) || 0;
+        planner.quantities.set(a.id, current > 0 ? 0 : 1);
+        renderPlanner(true);
+      });
+    }
+    $$('[data-qty-step]', a.el).forEach((stepBtn) => {
+      stepBtn.addEventListener('click', () => {
+        const delta = Number(stepBtn.dataset.qtyStep);
+        const current = planner.quantities.get(a.id) || 0;
+        const next = Math.max(0, Math.min(MAX_QTY, current + delta));
+        planner.quantities.set(a.id, next);
+        renderPlanner(true);
+      });
+    });
+  });
+
+  $$('[data-backup]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.appliance;
-      if (planner.selected.has(id)) planner.selected.delete(id);
-      else planner.selected.add(id);
+      const hours = Number(btn.dataset.backup);
+      if (!hours || hours === planner.backupHours) return;
+      planner.backupHours = hours;
       renderPlanner(true);
     });
   });
 
-  $$('.segmented button').forEach((btn) => {
+  $$('[data-hours]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const hours = Number(btn.dataset.hours);
       if (!hours || hours === planner.hours) return;
@@ -236,6 +709,53 @@
       renderPlanner(true);
     });
   });
+
+  if (breakdownToggle && costBreakdown) {
+    breakdownToggle.addEventListener('click', () => {
+      const open = breakdownToggle.getAttribute('aria-expanded') !== 'true';
+      breakdownToggle.setAttribute('aria-expanded', String(open));
+      breakdownToggle.textContent = open ? 'Hide breakdown' : 'Cost breakdown';
+      costBreakdown.hidden = !open;
+    });
+  }
+
+  if (viewPackagesBtn) {
+    viewPackagesBtn.addEventListener('click', () => {
+      setPackagesOpen(!planner.packagesOpen, !planner.packagesOpen);
+    });
+  }
+
+  if (closePackagesBtn) {
+    closePackagesBtn.addEventListener('click', () => {
+      setPackagesOpen(false, false);
+      if (viewPackagesBtn) viewPackagesBtn.focus();
+    });
+  }
+
+  pkgFilterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.pkgFilter;
+      if (!filter || filter === planner.packageFilter) return;
+      planner.packageFilter = filter;
+      const plan = getPlan();
+      if (!plan.empty) renderMatchedPackages(plan);
+    });
+  });
+
+  if (matchedPackagesGrid) {
+    matchedPackagesGrid.addEventListener('click', (event) => {
+      const addBtn = event.target.closest('[data-pkg-add]');
+      if (addBtn) {
+        addToBasket(addBtn.dataset.pkgAdd, addBtn);
+        return;
+      }
+      const quoteBtn = event.target.closest('[data-pkg-quote]');
+      if (quoteBtn) {
+        const chosen = currentMatchedPackages.find((p) => p.id === quoteBtn.dataset.pkgQuote);
+        if (chosen) openQuote('package', chosen);
+      }
+    });
+  }
 
   renderPlanner(false);
 
@@ -271,13 +791,6 @@
   /* ======================================================================
      BASKET
      ====================================================================== */
-
-  const PRODUCTS = {
-    go300: { name: 'NaijaVolt Go 300', meta: '300W \u00B7 288Wh', price: 365000, image: 'assets/images/product-go300.jpg' },
-    go600: { name: 'NaijaVolt Go 600', meta: '600W \u00B7 600Wh', price: 740000, image: 'assets/images/product-go600.jpg' },
-    home1200: { name: 'NaijaVolt Home 1200', meta: '1200W \u00B7 1.2kWh', price: 1350000, image: 'assets/images/product-home1200.jpg' },
-    shop2400: { name: 'NaijaVolt Shop 2400', meta: '2400W \u00B7 2.6kWh', price: 2400000, image: 'assets/images/product-shop2400.jpg' }
-  };
 
   const basket = new Map();
   const basketDrawer = $('#basketDrawer');
@@ -386,7 +899,8 @@
   }
 
   function flashAdded(btn) {
-    if (!btn || !addOriginals.has(btn)) return;
+    if (!btn) return;
+    if (!addOriginals.has(btn)) addOriginals.set(btn, btn.innerHTML);
     window.clearTimeout(addTimers.get(btn));
     btn.classList.add('is-added');
     btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Added';
@@ -396,12 +910,12 @@
     }, 1500));
   }
 
-  function addToBasket(id) {
+  function addToBasket(id, triggerBtn) {
     const product = PRODUCTS[id];
     if (!product) return;
     basket.set(id, (basket.get(id) || 0) + 1);
     renderBasket();
-    flashAdded($('[data-add="' + id + '"]'));
+    flashAdded(triggerBtn || $('[data-add="' + id + '"]'));
     bumpBasketButton();
     showToast(product.name + ' added to your basket.');
   }
@@ -627,14 +1141,25 @@
     if (!quotePreview) return;
     quotePreview.textContent = '';
 
-    if (context.plan) {
+    if (context.chosenPackage && context.plan) {
+      const pkg = context.chosenPackage.quoteData;
+      const plan = context.plan;
+      quotePreview.append(previewBlock(
+        pkg.label,
+        pkg.title,
+        pkg.specsLine + '\n' +
+          'Runs: ' + formatItemList(plan.items) + ' \u00B7 ' + plan.energy.toFixed(1) + ' kWh/day (' + plan.backup.short + ')',
+        'Estimate: ' + pkg.priceLine,
+        true
+      ));
+    } else if (context.plan) {
       const plan = context.plan;
       quotePreview.append(previewBlock(
         'Solar plan',
         plan.name,
-        plan.inverter + ' kVA inverter \u00B7 ' + plan.battery + ' kWh battery \u00B7 ' + plan.panels.toFixed(1) + ' kWp solar\n' +
-          'Runs: ' + plan.items.map((item) => item.name).join(', ') + ' \u00B7 ' + plan.energy.toFixed(1) + ' kWh/day',
-        'Estimate: ' + priceText(plan) + ' installed',
+        plan.inverter + ' kVA inverter \u00B7 ' + formatBattery(plan.battery) + ' kWh battery \u00B7 ' + plan.panels.toFixed(1) + ' kWp (' + plan.panelCount + ' \u00D7 550W panels)\n' +
+          'Runs: ' + formatItemList(plan.items) + ' \u00B7 ' + plan.energy.toFixed(1) + ' kWh/day (' + plan.backup.short + ')',
+        'Estimate: ' + priceText(plan.low, plan.high) + ' installed',
         true
       ));
     }
@@ -664,14 +1189,27 @@
   function buildQuoteMessage(context, data) {
     const lines = ['Hello NaijaVolt, I would like a quote.', ''];
 
-    if (context.plan) {
+    if (context.chosenPackage && context.plan) {
+      const pkg = context.chosenPackage.quoteData;
+      const plan = context.plan;
+      lines.push(
+        'SELECTED PACKAGE',
+        'Package: ' + pkg.title,
+        'Specs: ' + pkg.specsLine,
+        'What must stay on: ' + formatItemList(plan.items),
+        'Load & backup: ' + plan.energy.toFixed(1) + ' kWh/day (' + formatWatts(plan.peakWatts) + ' peak, ' + plan.backup.short + ')',
+        'Website estimate: ' + pkg.priceLine,
+        ''
+      );
+    } else if (context.plan) {
       const plan = context.plan;
       lines.push(
         'SOLAR PLAN',
         'Plan: ' + plan.name,
-        'What must stay on: ' + plan.items.map((item) => item.name).join(', '),
-        'Recommended system: ' + plan.inverter + ' kVA inverter \u00B7 ' + plan.battery + ' kWh battery \u00B7 ' + plan.panels.toFixed(1) + ' kWp solar',
-        'Website estimate: ' + priceText(plan) + ' installed',
+        'What must stay on: ' + formatItemList(plan.items),
+        'Load & backup: ' + plan.energy.toFixed(1) + ' kWh/day (' + formatWatts(plan.peakWatts) + ' peak, ' + plan.backup.short + ')',
+        'Recommended system: ' + plan.inverter + ' kVA inverter \u00B7 ' + formatBattery(plan.battery) + ' kWh battery \u00B7 ' + plan.panels.toFixed(1) + ' kWp (' + plan.panelCount + ' \u00D7 550W panels)',
+        'Website estimate: ' + priceText(plan.low, plan.high) + ' installed (staged start from ' + formatCompactNaira(plan.pricing.stagedLow) + ')',
         ''
       );
     }
@@ -692,17 +1230,21 @@
     return lines.join('\n');
   }
 
-  function openQuote(source) {
+  function openQuote(source, chosenPackage) {
     if (!quoteDialog) return;
     setMenu(false);
     hideToast();
 
     const plan = getPlan();
     const summary = basketSummary();
-    quoteContext = { plan: null, basket: null };
+    quoteContext = { plan: null, chosenPackage: null, basket: null };
 
     if (source === 'basket') {
       quoteContext.basket = summary;
+    } else if (source === 'package' && chosenPackage) {
+      quoteContext.plan = plan.empty ? null : plan;
+      quoteContext.chosenPackage = chosenPackage;
+      if (summary) quoteContext.basket = summary;
     } else {
       quoteContext.plan = plan.empty ? null : plan;
       if (summary) quoteContext.basket = summary;

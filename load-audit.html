@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full-Day Load Audit Calculator | NaijaVolt Nigeria</title>
+  <meta name="description" content="Calculate your home, flat or office's realistic 24-hour electricity consumption in watts and kWh. Select common Nigerian appliances, pick AC and fridge sizes, adjust hours and add custom items.">
+  <meta name="theme-color" content="#141B6E">
+  <meta property="og:title" content="Full-Day Load Audit Calculator | NaijaVolt">
+  <meta property="og:description" content="Check off your bulbs, fans, TV, fridge, laptops and AC sizes to see what you truly use in a full day.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/load-audit.js" defer></script>
+</head>
+<body class="page-audit">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></g></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12h-15M11 5.5 4.5 12 11 18.5"/></g></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></symbol>
+  </svg>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__note"><span class="topbar__dot" aria-hidden="true"></span> Solar &amp; inverter installs across Nigeria</p>
+      <div class="topbar__right">
+        <span class="topbar__hours">Mon–Sat, 8am–6pm</span>
+        <a href="tel:+2348012345678" data-phone-link><span data-phone-text>0801 234 5678</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="NaijaVolt home">
+        <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M24 2.5v4M24 41.5v4M2.5 24h4M41.5 24h4M8.5 8.5l2.8 2.8M36.7 36.7l2.8 2.8M39.5 8.5l-2.8 2.8M11.3 36.7l-2.8 2.8"/>
+          </g>
+          <circle cx="24" cy="24" r="16.5" fill="#FFCE32"/>
+          <path d="M26.2 11.5 15.4 25.8h7.1L19.9 36.5l11.2-15.1h-7.3l2.4-9.9Z" fill="#141B6E"/>
+        </svg>
+        <span class="logo__text">NaijaVolt</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#planner">Plan my system</a>
+        <a href="load-audit.html" aria-current="page">Load audit</a>
+        <a href="index.html#shop">Solar generators</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--sun btn--sm header__cta" href="index.html#contact">Get a quote</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+      <a href="index.html">Home</a>
+      <a href="index.html#planner">Plan my system</a>
+      <a href="load-audit.html" aria-current="page">Full-day load audit</a>
+      <a href="index.html#shop">Solar generators</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn--sun btn--full" href="index.html#contact">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Audit hero -->
+    <section class="audit-hero">
+      <div class="container">
+        <a class="audit-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back to NaijaVolt</a>
+        <div class="audit-hero__grid">
+          <div>
+            <h1 class="display audit-hero__title">Know what you really use in a full day.</h1>
+            <p class="audit-hero__lede">Check off your actual bulbs, fans, TVs, laptops, fridges and air conditioners. Change sizes, edit wattages or add custom appliances to see your true 24-hour energy footprint in watts and kWh.</p>
+          </div>
+          <div class="audit-presets" role="group" aria-label="Load audit presets">
+            <span class="audit-presets__label">Quick-fill a sample home:</span>
+            <div class="audit-presets__row">
+              <button class="audit-preset" type="button" data-preset="flat">1-Bed Flat</button>
+              <button class="audit-preset is-active" type="button" data-preset="family">3-Bed Family Home</button>
+              <button class="audit-preset" type="button" data-preset="duplex">Duplex + 2 ACs</button>
+              <button class="audit-preset" type="button" data-preset="shop">Small Shop / Office</button>
+              <button class="audit-preset audit-preset--clear" type="button" data-preset="empty">Clear all</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit workspace -->
+    <section class="section audit-main">
+      <div class="container">
+        <div class="audit-layout">
+          <!-- Left: Catalog + custom item form -->
+          <div class="audit-catalog">
+            <div class="audit-toolbar">
+              <div class="audit-cats" role="group" aria-label="Filter appliance categories">
+                <button class="audit-cat is-active" type="button" data-cat="all" aria-pressed="true">All</button>
+                <button class="audit-cat" type="button" data-cat="lighting" aria-pressed="false">Lighting &amp; Wi-Fi</button>
+                <button class="audit-cat" type="button" data-cat="cooling" aria-pressed="false">Cooling &amp; AC</button>
+                <button class="audit-cat" type="button" data-cat="office" aria-pressed="false">TV &amp; Office</button>
+                <button class="audit-cat" type="button" data-cat="kitchen" aria-pressed="false">Kitchen &amp; Cold</button>
+                <button class="audit-cat" type="button" data-cat="heavy" aria-pressed="false">Heavy &amp; Utility</button>
+              </div>
+            </div>
+
+            <div class="audit-list" id="auditList"></div>
+
+            <!-- Custom appliance builder -->
+            <div class="audit-custom" id="customBox">
+              <div class="audit-custom__head">
+                <div>
+                  <p class="kicker-mono">Missing something?</p>
+                  <h2>Add any other appliance</h2>
+                </div>
+                <p>Check the power label on the back of your device (in Watts) or enter an estimate.</p>
+              </div>
+              <form class="audit-custom__form" id="customApplianceForm" novalidate>
+                <div class="field">
+                  <label for="customName">Appliance name</label>
+                  <input id="customName" name="name" type="text" placeholder="e.g. PlayStation 5, Hair Dryer, Printer" required>
+                </div>
+                <div class="field">
+                  <label for="customWatts">Watts (W)</label>
+                  <input id="customWatts" name="watts" type="number" min="5" max="10000" step="5" value="150" required>
+                </div>
+                <div class="field">
+                  <label for="customQty">Qty</label>
+                  <input id="customQty" name="qty" type="number" min="1" max="30" step="1" value="1" required>
+                </div>
+                <div class="field">
+                  <label for="customHours">Hrs / day</label>
+                  <input id="customHours" name="hours" type="number" min="0.5" max="24" step="0.5" value="3" required>
+                </div>
+                <button class="btn btn--ink audit-custom__btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add item</button>
+              </form>
+              <p class="field__error" id="customError" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- Right: Live 24-hour audit summary -->
+          <aside class="audit-summary" aria-labelledby="auditSummaryTitle">
+            <div class="audit-summary__card">
+              <div class="audit-summary__top">
+                <span class="result__label" id="auditSummaryTitle">24-hour energy audit</span>
+                <span class="result__mode" id="auditItemCount">0 items checked</span>
+              </div>
+
+              <div class="audit-summary__body" id="auditSummaryBody">
+                <div class="audit-total">
+                  <span>Total daily energy</span>
+                  <strong><span id="auditDailyKwh">0.0</span> <small>kWh / day</small></strong>
+                  <p id="auditDailyWh">0 Wh / day · 0 kWh / month</p>
+                </div>
+
+                <dl class="audit-peaks">
+                  <div>
+                    <dt>Connected peak load</dt>
+                    <dd id="auditPeakWatts">0W</dd>
+                    <small>If all checked items run together</small>
+                  </div>
+                  <div>
+                    <dt>Typical running load</dt>
+                    <dd id="auditRunningWatts">0W</dd>
+                    <small>Realistic simultaneous draw</small>
+                  </div>
+                </dl>
+
+                <div class="audit-share">
+                  <div class="audit-share__head">
+                    <span>Where your daily power goes</span>
+                  </div>
+                  <div class="audit-bar" id="auditCategoryBar" aria-hidden="true"></div>
+                  <ul class="audit-legend" id="auditCategoryLegend"></ul>
+                </div>
+
+                <dl class="audit-insights">
+                  <div>
+                    <dt>Band A grid equivalent (~₦209/kWh)</dt>
+                    <dd id="auditGridMonthly">₦0 / mo</dd>
+                  </div>
+                  <div>
+                    <dt>Minimum inverter size</dt>
+                    <dd id="auditMinInverter">—</dd>
+                  </div>
+                  <div>
+                    <dt>Suggested 1-day battery (LiFePO4)</dt>
+                    <dd id="auditMinBattery">—</dd>
+                  </div>
+                </dl>
+
+                <div class="audit-fit" id="auditFitBox">
+                  <strong>Best fit guidance</strong>
+                  <p id="auditFitText">Check appliances on the left to see whether a solar generator or installed inverter system fits your usage.</p>
+                </div>
+
+                <div class="audit-summary__actions">
+                  <a class="btn btn--sun btn--full" id="auditWaBtn" href="#" target="_blank" rel="noopener">Send my load audit on WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+                  <button class="btn btn--ghost btn--full result__packages-btn" type="button" id="copyAuditBtn">Copy full breakdown</button>
+                </div>
+
+                <p class="audit-summary__next">
+                  Ready to compare prices? <a href="index.html#planner">Open the System Planner</a> or <a href="index.html#shop">Shop Solar Generators</a>.
+                </p>
+              </div>
+
+              <div class="result__empty" id="auditEmptyState" hidden>
+                <div class="result__empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></div>
+                <h3>Nothing checked yet.</h3>
+                <p>Tick appliances on the left or pick a sample home preset above to calculate your full-day power usage.</p>
+              </div>
+
+              <p class="sr-only" id="auditStatus" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+
+        <p class="planner__note">Fridges, freezers and inverter ACs cycle their compressors on and off rather than pulling peak watts continuously—our daily kWh math accounts for realistic compressor duty cycles (45% for fridges/freezers, 65% for inverter ACs, 75% for standard ACs) so your 24-hour total stays realistic.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="NaijaVolt home">
+            <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <path d="M24 2.5v4M24 41.5v4M2.5 24h4M41.5 24h4M8.5 8.5l2.8 2.8M36.7 36.7l2.8 2.8M39.5 8.5l-2.8 2.8M11.3 36.7l-2.8 2.8"/>
+              </g>
+              <circle cx="24" cy="24" r="16.5" fill="#FFCE32"/>
+              <path d="M26.2 11.5 15.4 25.8h7.1L19.9 36.5l11.2-15.1h-7.3l2.4-9.9Z" fill="#141B6E"/>
+            </svg>
+            <span class="logo__text">NaijaVolt</span>
+          </a>
+          <p>Solar, inverters and popular solar generators for Nigerian homes, shops and offices. We size it right, install it clean and answer when you call.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="index.html#planner">Plan my system</a>
+          <a href="load-audit.html">Full-day load audit</a>
+          <a href="index.html#shop">Solar generators</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#projects">Projects</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Services">
+          <h3>Services</h3>
+          <a href="index.html#services">Home solar &amp; inverter</a>
+          <a href="index.html#services">Generator-to-solar switch</a>
+          <a href="index.html#shop">Popular solar generators</a>
+          <a href="index.html#standard">Support &amp; warranty</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3>Talk to us</h3>
+          <a href="https://wa.me/2348012345678" data-wa data-wa-text="Hello NaijaVolt, I just ran a load audit on your website." target="_blank" rel="noopener">WhatsApp <span data-phone-text>0801 234 5678</span></a>
+          <a href="tel:+2348012345678" data-phone-link><span data-phone-text>0801 234 5678</span></a>
+          <a href="mailto:hello@naijavolt.ng" data-email-link><span data-email-text>hello@naijavolt.ng</span></a>
+          <span class="footer__plain">Mon–Sat, 8am–6pm</span>
+          <span class="footer__plain">Lagos · Ibadan · Abuja · Port Harcourt</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> NaijaVolt. All rights reserved.</p>
+        <p>Load estimates are practical guides.</p>
+        <p>Built for the Naija sun.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

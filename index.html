@@ -77,10 +77,10 @@
 
       <nav class="nav" aria-label="Primary">
         <a href="#planner">Plan my system</a>
+        <a href="load-audit.html">Load audit</a>
+        <a href="#shop">Solar generators</a>
         <a href="#services">Services</a>
-        <a href="#shop">Shop solar</a>
         <a href="#projects">Projects</a>
-        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header__actions">
@@ -98,8 +98,9 @@
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
       <a href="#planner">Plan my system</a>
+      <a href="load-audit.html">Full-day load audit</a>
+      <a href="#shop">Solar generators</a>
       <a href="#services">Services</a>
-      <a href="#shop">Shop solar</a>
       <a href="#projects">Projects</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -114,7 +115,6 @@
       <div class="hero__rings" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="hero__kicker"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg> Solar, inverters &amp; small power stations</p>
           <h1 class="hero__title">
             <span class="line"><span style="--i:0">No fuel.</span></span>
             <span class="line"><span style="--i:1">No noise.</span></span>
@@ -124,7 +124,7 @@
           <p class="hero__lede">We size, install and support solar systems for Nigerian homes, shops and offices. So when NEPA walks away, your lights stay on.</p>
           <div class="hero__actions">
             <a class="btn btn--sun" href="#planner">Build my power plan <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="btn btn--ghost" href="#shop">Shop small solar</a>
+            <a class="btn btn--ghost" href="#shop">Shop Solar Generators</a>
           </div>
           <ul class="hero__proof" aria-label="Why NaijaVolt">
             <li><strong>4 cities</strong><span>Lagos, Ibadan, Abuja, PH</span></li>
@@ -197,7 +197,7 @@
       <div class="container">
         <div class="section-head planner__head">
           <h2 class="display">Tell us what<br>must stay on.</h2>
-          <p>Tap the things you want to power and set how long your generator runs. We'll rough out a system, a price range and the fuel you could stop buying.</p>
+          <p>Pick your appliances, set how many you run and choose your backup window. We'll size your load, break down the real build cost and match systems or solar generators that fit.</p>
         </div>
 
         <div class="planner__app">
@@ -205,55 +205,130 @@
             <div class="field-block">
               <div class="field-head">
                 <h3 class="field-title" id="appliancesLabel">What must stay on?</h3>
-                <span class="field-hint">Tap to add or remove</span>
+                <span class="field-hint">Tap to add, then adjust quantity</span>
               </div>
               <div class="appliances" role="group" aria-labelledby="appliancesLabel">
-                <button class="appliance is-selected" type="button" data-appliance="lights" data-name="Lights, phones &amp; Wi-Fi" data-kwh="0.6" aria-pressed="true">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg></span>
-                  <span class="appliance__text"><strong>Lights, phones &amp; Wi-Fi</strong><small>0.6 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance is-selected" type="button" data-appliance="fans" data-name="Fans &amp; TV" data-kwh="1.8" aria-pressed="true">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg></span>
-                  <span class="appliance__text"><strong>Fans &amp; TV</strong><small>1.8 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance is-selected" type="button" data-appliance="fridge" data-name="Fridge &amp; freezer" data-kwh="2.2" aria-pressed="true">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg></span>
-                  <span class="appliance__text"><strong>Fridge &amp; freezer</strong><small>2.2 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance" type="button" data-appliance="office" data-name="Home office" data-kwh="1.0" aria-pressed="false">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg></span>
-                  <span class="appliance__text"><strong>Home office</strong><small>1.0 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance" type="button" data-appliance="pump" data-name="Pumping machine" data-kwh="1.0" aria-pressed="false">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg></span>
-                  <span class="appliance__text"><strong>Pumping machine</strong><small>1.0 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance" type="button" data-appliance="ac1" data-name="1HP air conditioner" data-kwh="6.0" aria-pressed="false">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-ac"></use></svg></span>
-                  <span class="appliance__text"><strong>1HP air conditioner</strong><small>6.0 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance" type="button" data-appliance="ac15" data-name="1.5HP air conditioner" data-kwh="9.0" aria-pressed="false">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-ac"></use></svg></span>
-                  <span class="appliance__text"><strong>1.5HP air conditioner</strong><small>9.0 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
-                <button class="appliance" type="button" data-appliance="shop" data-name="Small shop" data-kwh="4.0" aria-pressed="false">
-                  <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-shop"></use></svg></span>
-                  <span class="appliance__text"><strong>Small shop</strong><small>4.0 kWh / day</small></span>
-                  <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
-                </button>
+                <div class="appliance is-selected" data-appliance="lights" data-name="Lights, phones &amp; Wi-Fi" data-kwh="0.6" data-watts="120" data-default-qty="1">
+                  <button class="appliance__toggle" type="button" aria-pressed="true">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg></span>
+                    <span class="appliance__text"><strong>Lights, phones &amp; Wi-Fi</strong><small>120W · 0.6 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Lights, phones and Wi-Fi">
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Lights, phones and Wi-Fi quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Lights, phones and Wi-Fi quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance is-selected" data-appliance="fans" data-name="Fans &amp; TV" data-kwh="1.8" data-watts="250" data-default-qty="1">
+                  <button class="appliance__toggle" type="button" aria-pressed="true">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg></span>
+                    <span class="appliance__text"><strong>Fans &amp; TV</strong><small>250W · 1.8 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Fans and TV">
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Fans and TV quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Fans and TV quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance is-selected" data-appliance="fridge" data-name="Fridge &amp; freezer" data-kwh="2.2" data-watts="350" data-default-qty="1">
+                  <button class="appliance__toggle" type="button" aria-pressed="true">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg></span>
+                    <span class="appliance__text"><strong>Fridge &amp; freezer</strong><small>350W · 2.2 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Fridge and freezer">
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Fridge and freezer quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Fridge and freezer quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance" data-appliance="office" data-name="Home office" data-kwh="1.0" data-watts="220" data-default-qty="0">
+                  <button class="appliance__toggle" type="button" aria-pressed="false">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg></span>
+                    <span class="appliance__text"><strong>Home office</strong><small>220W · 1.0 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Home office" hidden>
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Home office quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Home office quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance" data-appliance="pump" data-name="Pumping machine" data-kwh="1.0" data-watts="1100" data-heavy="pump" data-default-qty="0">
+                  <button class="appliance__toggle" type="button" aria-pressed="false">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg></span>
+                    <span class="appliance__text"><strong>Pumping machine</strong><small>1.1kW surge · 1.0 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Pumping machine" hidden>
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Pumping machine quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Pumping machine quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance" data-appliance="ac1" data-name="1HP air conditioner" data-kwh="6.0" data-watts="900" data-heavy="ac" data-default-qty="0">
+                  <button class="appliance__toggle" type="button" aria-pressed="false">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-ac"></use></svg></span>
+                    <span class="appliance__text"><strong>1HP air conditioner</strong><small>900W · 6.0 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for 1HP air conditioner" hidden>
+                    <button type="button" data-qty-step="-1" aria-label="Decrease 1HP air conditioner quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase 1HP air conditioner quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance" data-appliance="ac15" data-name="1.5HP air conditioner" data-kwh="9.0" data-watts="1350" data-heavy="ac" data-default-qty="0">
+                  <button class="appliance__toggle" type="button" aria-pressed="false">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-ac"></use></svg></span>
+                    <span class="appliance__text"><strong>1.5HP air conditioner</strong><small>1.35kW · 9.0 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for 1.5HP air conditioner" hidden>
+                    <button type="button" data-qty-step="-1" aria-label="Decrease 1.5HP air conditioner quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase 1.5HP air conditioner quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="appliance" data-appliance="shop" data-name="Small shop" data-kwh="4.0" data-watts="900" data-default-qty="0">
+                  <button class="appliance__toggle" type="button" aria-pressed="false">
+                    <span class="appliance__icon"><svg class="icon" aria-hidden="true"><use href="#i-shop"></use></svg></span>
+                    <span class="appliance__text"><strong>Small shop</strong><small>900W · 4.0 kWh / day</small></span>
+                    <span class="appliance__mark" aria-hidden="true"><svg class="icon icon-plus"><use href="#i-plus"></use></svg><svg class="icon icon-check"><use href="#i-check"></use></svg></span>
+                  </button>
+                  <div class="appliance__qty" role="group" aria-label="Quantity for Small shop" hidden>
+                    <button type="button" data-qty-step="-1" aria-label="Decrease Small shop quantity">−</button>
+                    <span data-qty-value>1</span>
+                    <button type="button" data-qty-step="1" aria-label="Increase Small shop quantity">+</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="field-block field-block--gen">
               <div class="field-head">
-                <h3 class="field-title" id="genLabel">Generator hours per day</h3>
+                <h3 class="field-title" id="backupLabel">Backup coverage needed</h3>
+                <span class="field-hint" id="backupHint">Overnight · 10 hrs</span>
+              </div>
+              <div class="segmented segmented--3" role="group" aria-labelledby="backupLabel">
+                <button type="button" data-backup="6" aria-pressed="false">Evening · 6 hrs</button>
+                <button type="button" data-backup="10" class="is-active" aria-pressed="true">Overnight · 10 hrs</button>
+                <button type="button" data-backup="16" aria-pressed="false">Full day · 16 hrs</button>
+              </div>
+            </div>
+
+            <div class="field-block field-block--gen field-block--compact">
+              <div class="field-head">
+                <h3 class="field-title" id="genLabel">Current generator hours / day</h3>
                 <span class="field-hint" id="genHoursHint">8 hours selected</span>
               </div>
               <div class="segmented" role="group" aria-labelledby="genLabel">
@@ -268,45 +343,92 @@
           <aside class="result" aria-labelledby="resultTitle">
             <div class="result__top">
               <span class="result__label" id="resultTitle">Your sun-sized plan</span>
-              <span class="result__pill">Estimate</span>
+              <span class="result__mode" id="planMode">Installed or portable</span>
             </div>
 
             <div class="result__body" id="resultBody">
               <h3 class="result__name" id="planName">Home Essential</h3>
               <p class="result__desc" id="planDesc">For the everyday essentials: lights, fans, TV and fridge.</p>
-              <p class="result__load"><span>Daily load</span><strong id="planLoad">4.6 kWh</strong></p>
+              <div class="result__load">
+                <span>Daily load <strong id="planLoad">4.6 kWh</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>Peak draw <strong id="planWatts">720W</strong></span>
+              </div>
 
               <dl class="result__specs">
-                <div><dt>Solar array</dt><dd><span id="specArray">1.3</span><small>kWp</small></dd></div>
+                <div><dt>Solar array</dt><dd><span id="specArray">1.7</span><small>kWp</small></dd></div>
                 <div><dt>Battery</dt><dd><span id="specBattery">5</span><small>kWh</small></dd></div>
                 <div><dt>Inverter</dt><dd><span id="specInverter">3.5</span><small>kVA</small></dd></div>
               </dl>
 
               <div class="result__price">
-                <span>Indicative installed cost</span>
-                <strong id="planPrice">₦3.0m – ₦3.9m</strong>
-                <small>Confirmed after a load audit and roof check.</small>
+                <div class="result__price-head">
+                  <span>Estimated build budget</span>
+                  <button class="breakdown-toggle" type="button" id="breakdownToggle" aria-expanded="false" aria-controls="costBreakdown">Cost breakdown</button>
+                </div>
+                <strong id="planPrice">₦2.8m – ₦3.5m</strong>
+                <small id="planAltHint">Or start from ₦2.0m (inverter + battery) and add panels later.</small>
+
+                <dl class="result__breakdown" id="costBreakdown" hidden>
+                  <div><dt id="bdHardwareLabel">Inverter &amp; 3 × 550W panels</dt><dd id="bdHardware">₦1.15m</dd></div>
+                  <div><dt id="bdBatteryLabel">5 kWh LiFePO4 battery</dt><dd id="bdBattery">₦1.30m</dd></div>
+                  <div><dt>Mounts, surge board &amp; install</dt><dd id="bdInstall">₦450k</dd></div>
+                  <div class="result__breakdown-alt"><dt>Staged start (no panels yet)</dt><dd id="bdStaged">From ₦2.0m</dd></div>
+                </dl>
               </div>
 
               <div class="result__fuel">
                 <div><span>Generator fuel avoided</span><strong id="fuelMonthly">≈ ₦251k / month</strong></div>
-                <div><span>Rough payback</span><strong id="fuelPayback">~14 months</strong></div>
+                <div><span>Rough payback</span><strong id="fuelPayback">~13 months</strong></div>
               </div>
 
-              <button class="btn btn--sun btn--full result__cta" type="button" data-quote-plan id="planCta">Request this plan <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+              <div class="result__actions">
+                <button class="btn btn--sun btn--full" type="button" data-quote-plan id="planCta">Request this plan <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+                <button class="btn btn--ghost btn--full result__packages-btn" type="button" id="viewPackagesBtn" aria-expanded="false" aria-controls="matchedPackages">
+                  <span id="viewPackagesLabel">View matching packages (4)</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </button>
+              </div>
             </div>
 
             <div class="result__empty" id="resultEmpty" hidden>
               <div class="result__empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></div>
               <h3>Pick at least one thing to power.</h3>
-              <p>Tap an appliance on the left. We'll size a system around it right away.</p>
+              <p>Tap an appliance on the left. We'll size a system, estimate the budget and match packages right away.</p>
             </div>
 
             <p class="sr-only" id="planStatus" role="status" aria-live="polite"></p>
           </aside>
         </div>
 
-        <p class="planner__note">A guide, not a quote. We assume 4.5 peak-sun hours, LiFePO4 batteries, and a 3–4 kVA petrol generator using about 1.1 L/h at ₦950/L. Battery replacement and maintenance are not included in payback.</p>
+        <!-- Matching packages explorer -->
+        <section class="matched-packages" id="matchedPackages" aria-labelledby="matchedPackagesTitle" hidden>
+          <div class="matched-packages__head">
+            <div class="matched-packages__copy">
+              <p class="kicker-mono">Matched to your load</p>
+              <h3 class="matched-packages__title" id="matchedPackagesTitle">Packages that fit your setup</h3>
+              <p class="matched-packages__meta" id="matchedPackagesMeta">4.6 kWh/day · 720W peak · Overnight (10 hrs)</p>
+            </div>
+            <div class="matched-packages__controls">
+              <div class="pkg-filters" role="group" aria-label="Filter matching packages">
+                <button class="pkg-filter is-active" type="button" data-pkg-filter="all" aria-pressed="true">All <span data-pkg-count="all">4</span></button>
+                <button class="pkg-filter" type="button" data-pkg-filter="system" aria-pressed="false">Solar systems <span data-pkg-count="system">3</span></button>
+                <button class="pkg-filter" type="button" data-pkg-filter="portable" aria-pressed="false">Solar generators <span data-pkg-count="portable">1</span></button>
+              </div>
+              <button class="matched-packages__close" type="button" id="closePackagesBtn" aria-label="Hide matching packages">
+                Hide <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pkg-grid" id="matchedPackagesGrid"></div>
+          <p class="matched-packages__note" id="matchedPackagesNote" hidden></p>
+        </section>
+
+        <div class="planner__foot">
+          <p class="planner__note">Component estimates assume 4.5 peak-sun hours, 550W mono panels, LiFePO4 batteries, and a 3–4 kVA petrol generator using about 1.1 L/h at ₦950/L. Final quotes are confirmed after a quick roof and load check.</p>
+          <a class="text-link planner__audit-link" href="load-audit.html">Want a full appliance-by-appliance audit? Open the Load Audit calculator <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
       </div>
     </section>
 
@@ -368,93 +490,139 @@
         <div class="shop__head">
           <h2 class="display">Big backup energy. <span class="accent-sun">Small enough to carry.</span></h2>
           <div class="shop__intro">
-            <p>Plug-and-play solar generators for rooms, flats, shops and offices. No wiring. No fuel. Just charge, plug in and keep moving.</p>
+            <p>Nigeria's most popular LiFePO4 solar generators — stocked with local warranty, bundle deals and fast nationwide dispatch. No wiring, no fuel.</p>
             <div class="filters" role="group" aria-label="Filter solar generators">
               <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-              <button class="filter" type="button" data-filter="rooms" aria-pressed="false">Rooms</button>
+              <button class="filter" type="button" data-filter="rooms" aria-pressed="false">Rooms &amp; Work</button>
               <button class="filter" type="button" data-filter="home" aria-pressed="false">Homes</button>
-              <button class="filter" type="button" data-filter="shops" aria-pressed="false">Shops</button>
+              <button class="filter" type="button" data-filter="shops" aria-pressed="false">Shops &amp; Freezers</button>
             </div>
           </div>
         </div>
 
         <div class="products" id="productGrid">
-          <article class="product" data-category="rooms">
+          <article class="product" data-category="rooms home">
             <div class="product__media">
-              <img src="assets/images/product-go300.jpg" width="760" height="760" alt="NaijaVolt Go 300 portable solar generator with a folded solar panel behind it." loading="lazy">
-              <span class="product__chip">For rooms &amp; students</span>
+              <img src="src/assets/images/gen_itel_powertank_1798079536512.jpg" width="760" height="760" alt="itel Power Tank 1000 portable solar generator with folded solar panel on stone plinth." loading="lazy" referrerPolicy="no-referrer">
             </div>
             <div class="product__body">
-              <h3>NaijaVolt Go 300</h3>
-              <p>Lights, phones, laptop and a fan for movie nights and outage evenings.</p>
+              <p class="product__meta">itel Energy · Rooms &amp; flats</p>
+              <h3>itel Power Tank 1000</h3>
+              <p>Nigeria's favourite value 1kWh LiFePO4 tank for standing fans, TV, lights, Wi-Fi and laptops all night.</p>
+              <p class="product__deal">Deal: Free 12V LED bulb kit · 12-mo warranty</p>
               <dl class="product__specs">
-                <div><dt>Output</dt><dd>300W</dd></div>
-                <div><dt>Capacity</dt><dd>288Wh</dd></div>
-                <div><dt>Weight</dt><dd>4.2 kg</dd></div>
+                <div><dt>Output</dt><dd>500W</dd></div>
+                <div><dt>Capacity</dt><dd>1000Wh</dd></div>
+                <div><dt>Weight</dt><dd>11.5 kg</dd></div>
               </dl>
               <div class="product__foot">
-                <p class="price"><span>From</span><strong>₦365,000</strong></p>
-                <button class="add-btn" type="button" data-add="go300" aria-label="Add NaijaVolt Go 300 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+                <p class="price"><span class="price__was">₦370,000</span><strong>₦335,000</strong></p>
+                <button class="add-btn" type="button" data-add="itel1000" aria-label="Add itel Power Tank 1000 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="rooms">
+            <div class="product__media">
+              <img src="src/assets/images/gen_ecoflow_river2_1798079537823.jpg" width="760" height="760" alt="EcoFlow RIVER 2 compact portable power station beside a folded solar panel." loading="lazy" referrerPolicy="no-referrer">
+            </div>
+            <div class="product__body">
+              <p class="product__meta">EcoFlow · Remote work &amp; rooms</p>
+              <h3>EcoFlow RIVER 2</h3>
+              <p>Featherweight LiFePO4 station for laptops, Starlink, Wi-Fi and a fan — recharges 0–100% in 60 minutes.</p>
+              <p class="product__deal">Deal: X-Stream 1-hr charge · 5-yr brand cover</p>
+              <dl class="product__specs">
+                <div><dt>Output</dt><dd>300W</dd></div>
+                <div><dt>Capacity</dt><dd>256Wh</dd></div>
+                <div><dt>Weight</dt><dd>3.5 kg</dd></div>
+              </dl>
+              <div class="product__foot">
+                <p class="price"><span class="price__was">₦355,000</span><strong>₦320,000</strong></p>
+                <button class="add-btn" type="button" data-add="river2" aria-label="Add EcoFlow RIVER 2 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
               </div>
             </div>
           </article>
 
           <article class="product" data-category="rooms home">
             <div class="product__media">
-              <img src="assets/images/product-go600.jpg" width="760" height="760" alt="NaijaVolt Go 600 upright portable solar generator with a folded solar panel." loading="lazy">
-              <span class="product__chip">For flats &amp; rooms</span>
+              <img src="src/assets/images/gen_bluetti_eb3a_1798079537824.jpg" width="760" height="760" alt="BLUETTI EB3A compact portable solar generator with camp light and folding solar panel." loading="lazy" referrerPolicy="no-referrer">
             </div>
             <div class="product__body">
-              <h3>NaijaVolt Go 600</h3>
-              <p>Fans, TV, laptop and a small fridge for a few hours when the light goes.</p>
+              <p class="product__meta">BLUETTI · Desks &amp; compact flats</p>
+              <h3>BLUETTI EB3A</h3>
+              <p>Rugged 600W pure sine wave output with wireless phone pad, UPS switchover and built-in LED lamp.</p>
+              <p class="product__deal">Deal: Save ₦45k with 100W foldable panel</p>
               <dl class="product__specs">
                 <div><dt>Output</dt><dd>600W</dd></div>
-                <div><dt>Capacity</dt><dd>600Wh</dd></div>
-                <div><dt>Weight</dt><dd>6.8 kg</dd></div>
+                <div><dt>Capacity</dt><dd>268Wh</dd></div>
+                <div><dt>Weight</dt><dd>4.6 kg</dd></div>
               </dl>
               <div class="product__foot">
-                <p class="price"><span>From</span><strong>₦740,000</strong></p>
-                <button class="add-btn" type="button" data-add="go600" aria-label="Add NaijaVolt Go 600 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+                <p class="price"><span class="price__was">₦430,000</span><strong>₦385,000</strong></p>
+                <button class="add-btn" type="button" data-add="eb3a" aria-label="Add BLUETTI EB3A to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
               </div>
             </div>
           </article>
 
-          <article class="product" data-category="home">
+          <article class="product" data-category="rooms home">
             <div class="product__media">
-              <img src="assets/images/product-home1200.jpg" width="760" height="760" alt="NaijaVolt Home 1200 wheeled solar generator with two folded solar panels." loading="lazy">
-              <span class="product__chip">For family homes</span>
+              <img src="src/assets/images/gen_oraimo_powerbox_1798079540784.jpg" width="760" height="760" alt="oraimo PowerBox 600 portable solar power station with lime accents and folded solar panel." loading="lazy" referrerPolicy="no-referrer">
             </div>
             <div class="product__body">
-              <h3>NaijaVolt Home 1200</h3>
-              <p>Fridge, fans, TV and Wi-Fi through the evening, with room to add a folding panel.</p>
+              <p class="product__meta">oraimo · Flats &amp; creators</p>
+              <h3>oraimo PowerBox 600</h3>
+              <p>Built for long Nigerian evenings: standing fans, Smart TV, laptops, routers and studio ring lights.</p>
+              <p class="product__deal">Deal: Free solar cable · 18-mo Carlcare cover</p>
               <dl class="product__specs">
-                <div><dt>Output</dt><dd>1200W</dd></div>
-                <div><dt>Capacity</dt><dd>1.2kWh</dd></div>
-                <div><dt>Weight</dt><dd>14 kg</dd></div>
+                <div><dt>Output</dt><dd>600W</dd></div>
+                <div><dt>Capacity</dt><dd>599Wh</dd></div>
+                <div><dt>Weight</dt><dd>7.2 kg</dd></div>
               </dl>
               <div class="product__foot">
-                <p class="price"><span>From</span><strong>₦1,350,000</strong></p>
-                <button class="add-btn" type="button" data-add="home1200" aria-label="Add NaijaVolt Home 1200 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+                <p class="price"><span class="price__was">₦540,000</span><strong>₦495,000</strong></p>
+                <button class="add-btn" type="button" data-add="powerbox600" aria-label="Add oraimo PowerBox 600 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
               </div>
             </div>
           </article>
 
-          <article class="product" data-category="shops">
+          <article class="product" data-category="home shops">
             <div class="product__media">
-              <img src="assets/images/product-shop2400.jpg" width="760" height="760" alt="NaijaVolt Shop 2400 trolley-style solar generator with a large solar panel behind it." loading="lazy">
-              <span class="product__chip">For shops &amp; offices</span>
+              <img src="src/assets/images/gen_ecoflow_delta2_1798079539762.jpg" width="760" height="760" alt="EcoFlow DELTA 2 high-capacity portable solar generator with dual folding solar panels." loading="lazy" referrerPolicy="no-referrer">
             </div>
             <div class="product__body">
-              <h3>NaijaVolt Shop 2400</h3>
-              <p>Freezer, POS, lights and a blender for a small shop that cannot afford a dark hour.</p>
+              <p class="product__meta">EcoFlow · Family homes</p>
+              <h3>EcoFlow DELTA 2</h3>
+              <p>Powers a family fridge, fans, Smart TV, Wi-Fi and blender — tops up 0–80% from NEPA in 50 minutes.</p>
+              <p class="product__deal">Deal: Save ₦90k on 220W solar panel bundle</p>
               <dl class="product__specs">
-                <div><dt>Output</dt><dd>2400W</dd></div>
-                <div><dt>Capacity</dt><dd>2.6kWh</dd></div>
-                <div><dt>Weight</dt><dd>28 kg</dd></div>
+                <div><dt>Output</dt><dd>1800W</dd></div>
+                <div><dt>Capacity</dt><dd>1024Wh</dd></div>
+                <div><dt>Weight</dt><dd>12 kg</dd></div>
               </dl>
               <div class="product__foot">
-                <p class="price"><span>From</span><strong>₦2,400,000</strong></p>
-                <button class="add-btn" type="button" data-add="shop2400" aria-label="Add NaijaVolt Shop 2400 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+                <p class="price"><span class="price__was">₦1,070,000</span><strong>₦980,000</strong></p>
+                <button class="add-btn" type="button" data-add="delta2" aria-label="Add EcoFlow DELTA 2 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="home shops">
+            <div class="product__media">
+              <img src="src/assets/images/gen_bluetti_ac180_1798079547962.jpg" width="760" height="760" alt="BLUETTI AC180 heavy-duty portable solar generator with large tri-fold solar panel." loading="lazy" referrerPolicy="no-referrer">
+            </div>
+            <div class="product__body">
+              <p class="product__meta">BLUETTI · Shops, freezers &amp; homes</p>
+              <h3>BLUETTI AC180</h3>
+              <p>Heavy-duty LiFePO4 station for chest freezers, POS, blenders and home offices with 500W solar input.</p>
+              <p class="product__deal">Deal: Free Lagos &amp; Abuja delivery · 5-yr cover</p>
+              <dl class="product__specs">
+                <div><dt>Output</dt><dd>1800W</dd></div>
+                <div><dt>Capacity</dt><dd>1152Wh</dd></div>
+                <div><dt>Weight</dt><dd>16 kg</dd></div>
+              </dl>
+              <div class="product__foot">
+                <p class="price"><span class="price__was">₦1,210,000</span><strong>₦1,120,000</strong></p>
+                <button class="add-btn" type="button" data-add="ac180" aria-label="Add BLUETTI AC180 to basket"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add</button>
               </div>
             </div>
           </article>
@@ -463,8 +631,8 @@
         <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
 
         <div class="shop__foot">
-          <p><strong>Not sure which size fits?</strong> Send us what you want to run and we'll match it.</p>
-          <a class="text-link text-link--light" href="https://wa.me/2348012345678" data-wa data-wa-text="Hello NaijaVolt, I need help choosing a small solar generator." target="_blank" rel="noopener">Ask on WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+          <p><strong>Not sure which solar generator fits your load?</strong> Run our <a class="text-link text-link--light" href="load-audit.html">full-day load audit</a> or send us what you run.</p>
+          <a class="text-link text-link--light" href="https://wa.me/2348012345678" data-wa data-wa-text="Hello NaijaVolt, I need help choosing a solar generator." target="_blank" rel="noopener">Ask on WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
         </div>
       </div>
     </section>
@@ -523,7 +691,7 @@
           <span class="standard__stamp">The NaijaVolt standard</span>
           <h2 class="display">Anyone can sell you a battery. We'd rather earn your referral.</h2>
           <p>Solar is a long-term purchase, and Nigeria's heat and outages are not kind to shortcuts. These are the four things we refuse to skip.</p>
-          <a class="btn btn--ink" href="#contact">Request a load audit <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--ink" href="load-audit.html">Run full-day load audit <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           <p class="standard__cities"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Lagos · Ibadan · Abuja · Port Harcourt</p>
         </div>
 
@@ -684,8 +852,9 @@
         <nav class="footer__col" aria-label="Explore">
           <h3>Explore</h3>
           <a href="#planner">Plan my system</a>
+          <a href="load-audit.html">Full-day load audit</a>
+          <a href="#shop">Solar generators</a>
           <a href="#services">Services</a>
-          <a href="#shop">Shop solar</a>
           <a href="#projects">Projects</a>
           <a href="#faq">FAQ</a>
         </nav>
